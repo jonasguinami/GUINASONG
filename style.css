@@ -1,0 +1,449 @@
+/* ====================================================== */
+/* ============== 1. CONFIGURAÇÕES GLOBAIS ============== */
+/* ====================================================== */
+
+/* Importa uma fonte moderna do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+/* Variáveis de Cor (Tema Escuro) */
+:root {
+    --primary-glow: #6a5af9;
+    --secondary-glow: #d13abd;
+    --bg-color: #121218;
+    --surface-color: #1e1e24;
+    --text-color: #e0e0e0;
+    --text-color-muted: #8a8a9e;
+    --slider-track: #3a3a44;
+}
+
+/* Reset Básico e Configurações do Body */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at top, rgba(106, 90, 249, 0.1), transparent 40%);
+    color: var(--text-color);
+    padding: 20px;
+}
+
+/* ====================================================== */
+/* ============= 2. CONTAINER E TELAS INICIAIS ========== */
+/* ====================================================== */
+
+.player-container {
+    width: 100%;
+    max-width: 420px;
+    background: var(--surface-color);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 50px rgba(106, 90, 249, 0.2);
+    transition: all 0.3s ease;
+}
+
+/* Ecrã de Upload */
+.upload-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    min-height: 450px;
+    text-align: center;
+}
+
+.upload-screen p {
+    color: var(--text-color-muted);
+}
+
+.upload-button {
+    padding: 16px 32px;
+    background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.upload-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.player {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+}
+
+.player.hidden,
+.upload-screen.hidden {
+    display: none;
+}
+
+/* ====================================================== */
+/* ============== 3. LAYOUT DO PLAYER =================== */
+/* ====================================================== */
+
+.song-info {
+    text-align: center;
+}
+
+#visualizer {
+    width: 100%;
+    height: 150px;
+    border-radius: 12px;
+    background: #0c0c10;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+    margin-bottom: 8px;
+}
+
+.song-title {
+    font-weight: 700;
+    font-size: 1.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.song-artist {
+    color: var(--text-color-muted);
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--text-color-muted);
+}
+
+.progress-container span {
+    min-width: 35px;
+    text-align: center;
+}
+
+.main-controls,
+.secondary-controls {
+    display: flex;
+    align-items: center;
+}
+
+.main-controls {
+    justify-content: center;
+    gap: 30px;
+}
+
+.secondary-controls {
+    justify-content: space-between;
+}
+
+.control-btn, .play-pause-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-size: 20px;
+    cursor: pointer;
+    transition: transform 0.2s, color 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.control-btn:hover {
+    color: var(--primary-glow);
+    transform: scale(1.15);
+}
+
+.play-pause-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow));
+    color: white;
+    font-size: 24px;
+}
+
+.play-pause-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.volume-control, .speed-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#speedControl {
+    background: transparent;
+    color: var(--text-color);
+    border: none;
+    font-family: 'Inter';
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#speedControl option {
+    background: var(--surface-color);
+    color: var(--text-color);
+}
+
+.eq-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.eq-slider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--text-color-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.effects-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--slider-track);
+}
+
+.effect-slider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--text-color-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.panning-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+}
+
+.panning-container span {
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* ====================================================== */
+/* ============== 4. ESTILIZAÇÃO DOS SLIDERS ============ */
+/* ====================================================== */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    background: transparent;
+    cursor: pointer;
+    --value-percent: 0%;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(to right,
+        var(--primary-glow) var(--value-percent),
+        var(--slider-track) var(--value-percent));
+    border-radius: 3px;
+}
+
+input[type="range"]::-moz-range-track {
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(to right,
+        var(--primary-glow) var(--value-percent),
+        var(--slider-track) var(--value-percent));
+    border-radius: 3px;
+}
+
+#progressBar::-webkit-slider-runnable-track {
+    background: linear-gradient(to right,
+        var(--primary-glow),
+        var(--secondary-glow) var(--value-percent),
+        var(--slider-track) var(--value-percent));
+}
+
+#progressBar::-moz-range-track {
+    background: linear-gradient(to right,
+        var(--primary-glow),
+        var(--secondary-glow) var(--value-percent),
+        var(--slider-track) var(--value-percent));
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -5px;
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: white;
+    border-radius: 50%;
+    border: none;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+input[type="range"]:focus::-webkit-slider-thumb,
+input[type="range"]:active::-webkit-slider-thumb {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 5px rgba(106, 90, 249, 0.3), 0 0 10px rgba(106, 90, 249, 0.3);
+}
+
+input[type="range"]:focus::-moz-range-thumb,
+input[type="range"]:active::-moz-range-thumb {
+    transform: scale(1.25);
+    box-shadow: 0 0 0 5px rgba(106, 90, 249, 0.3), 0 0 10px rgba(106, 90, 249, 0.3);
+}
+
+/* MUDANÇA 1: Botões de Ação lado a lado */
+.action-buttons-container {
+    display: flex;
+    flex-direction: row; /* Alterado de 'column' para 'row' */
+    justify-content: center; /* Centraliza os botões */
+    margin-top: 40px;
+    align-items: center;
+    gap: 15px; /* Espaçamento horizontal entre os botões */
+}
+
+.reset-eq-btn {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #E0E0E0;
+    padding: 8px 15px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 20px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.reset-eq-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    color: #FFF;
+}
+
+.reset-eq-btn:active {
+    transform: scale(0.97);
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.download-btn {
+    background-color: #8A2BE2;
+    border: none;
+    color: #FFF;
+    padding: 10px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 20px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.download-btn:hover {
+    filter: brightness(1.2);
+}
+
+.download-btn:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+    filter: none;
+    box-shadow: none;
+}
+
+.download-status {
+    color: #ccc;
+    font-size: 14px;
+    min-height: 20px; 
+    text-align: center;
+}
+
+/* ====================================================== */
+/* ============== 5. RESPONSIVIDADE (MOBILE) ============ */
+/* ====================================================== */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .player-container {
+        padding: 20px;
+    }
+
+    .player {
+        gap: 16px;
+    }
+
+    /* MUDANÇA 2: Visualizador mais alto no mobile */
+    #visualizer {
+        height: 150px; /* Aumentado de 120px para 150px */
+    }
+    
+    .main-controls {
+       gap: 20px;
+    }
+
+    .play-pause-btn {
+        width: 55px;
+        height: 55px;
+    }
+
+    .eq-controls, .effects-controls {
+        gap: 15px;
+    }
+
+    .effects-controls {
+        grid-template-columns: 1fr;
+    }
+}
+/* ====================================================== */
+

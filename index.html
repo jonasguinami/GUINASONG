@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!-- Metadados Essenciais -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player Avançado com EQ</title>
+
+    <!-- Links para Estilos e Fontes -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Ícones do Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <!-- ====================================================== -->
+    <!-- ============== CONTAINER PRINCIPAL DO PLAYER ========= -->
+    <!-- ====================================================== -->
+    <main class="player-container">
+
+        <!-- TELA DE UPLOAD INICIAL -->
+        <div id="uploadScreen" class="upload-screen">
+            <!-- O label aciona o input 'hidden', uma ótima prática para botões de upload customizados -->
+            <label for="fileUploader" class="upload-button">
+                <i class="fa-solid fa-music"></i>
+                <span>Carregar MP3</span>
+            </label>
+            <p>Selecione um arquivo de áudio para começar.</p>
+            <input type="file" id="fileUploader" accept=".mp3,audio/*" hidden>
+        </div>
+
+        <!-- ====================================================== -->
+        <!-- ============== PLAYER DE MÚSICA (ESCONDIDO) ========== -->
+        <!-- ====================================================== -->
+        <div id="player" class="player hidden">
+
+            <!-- 1. Visualizador e Informações da Música -->
+            <div class="song-info">
+                <canvas id="visualizer"></canvas>
+                <h2 id="songTitle" class="song-title">Nome da Faixa</h2>
+                <p id="songArtist" class="song-artist">Nome do Artista</p>
+            </div>
+
+            <!-- 2. Barra de Progresso -->
+            <div class="progress-section">
+                <div class="progress-container">
+                    <span id="currentTime">0:00</span>
+                    <input type="range" id="progressBar" class="progress-bar" value="0" step="1">
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+            
+            <!-- 3. Controles Principais (Play, Pular Faixa) -->
+            <div class="main-controls">
+                <button class="control-btn" id="prevBtn" aria-label="Faixa Anterior">
+                    <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button id="playPauseBtn" class="play-pause-btn" aria-label="Tocar">
+                    <i id="playPauseIcon" class="fa-solid fa-play"></i>
+                </button>
+                <button class="control-btn" id="nextBtn" aria-label="Próxima Faixa">
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+            </div>
+            
+            <!-- 4. Controles Secundários (Volume, Velocidade) -->
+            <div class="secondary-controls">
+                <div class="volume-control">
+                    <i id="volumeIcon" class="fa-solid fa-volume-high"></i>
+                    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.01" value="1" aria-label="Controle de Volume">
+                </div>
+                <div class="speed-control">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <select id="speedControl" aria-label="Controle de Velocidade">
+                        <option value="0.5">0.5x</option>
+                        <option value="1" selected>1x</option>
+                        <option value="1.5">1.5x</option>
+                        <option value="2">2x</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 5. Controles de EQ (Equalizador) -->
+            <div class="eq-controls">
+                <div class="eq-slider">
+                    <label for="bass">GRAVES</label>
+                    <input type="range" id="bass" min="-10" max="10" value="0" step="1">
+                </div>
+                <div class="eq-slider">
+                    <label for="mids">MÉDIOS</label>
+                    <input type="range" id="mids" min="-10" max="10" value="0" step="1">
+                </div>
+                <div class="eq-slider">
+                    <label for="treble">AGUDOS</label>
+                    <input type="range" id="treble" min="-10" max="10" value="0" step="1">
+                </div>
+            </div>
+
+            <!-- 6. Controles de Efeitos (Balanço e Ambiente) -->
+            <div class="effects-controls">
+                <div class="effect-slider">
+                    <label for="panning">BALANÇO</label>
+                    <div class="panning-container">
+                        <span>E</span>
+                        <input type="range" id="panning" min="-1" max="1" value="0" step="0.1">
+                        <span>D</span>
+                    </div>
+                </div>
+                <div class="effect-slider">
+                    <label for="reverb">AMBIENTE</label>
+                    <input type="range" id="reverb" min="0" max="1" value="0" step="0.05">
+                </div>
+            </div>
+
+            <!-- 7. AJUSTE: Container para os botões de ação para alinhamento centralizado -->
+            <div class="action-buttons-container">
+                <button id="resetEQ" class="reset-eq-btn">Resetar Ajustes</button>
+                <button id="downloadBtn" class="download-btn">Baixar Áudio</button>
+            </div>
+
+            <!-- 8. Status do Download -->
+            <div id="downloadStatus" class="download-status"></div>
+
+        </div>
+    </main>
+
+    <!-- O elemento de áudio real, controlado via JavaScript -->
+    <audio id="audioPlayer"></audio>
+    
+    <!-- Script principal no final do body para garantir que o DOM foi carregado -->
+    <script src="script.js"></script>
+</body>
+</html>
